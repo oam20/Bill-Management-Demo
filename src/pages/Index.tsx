@@ -1,25 +1,32 @@
-import { DashboardSidebar } from "@/components/DashboardSidebar"
-import { DashboardHeader } from "@/components/DashboardHeader"
-import { DashboardStats } from "@/components/DashboardStats"
-import { DashboardCharts } from "@/components/DashboardCharts"
+import { useState } from "react"
+import { SteelWorksHeader } from "@/components/SteelWorksHeader"
+import { SteelWorksNavigation } from "@/components/SteelWorksNavigation"
+import { ReminderPage } from "@/components/ReminderPage"
+import { SteelWorksFooter } from "@/components/SteelWorksFooter"
 
 const Index = () => {
+  const [activeTab, setActiveTab] = useState("reminders")
+
   return (
-    <div className="h-screen flex bg-background">
-      <DashboardSidebar />
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <DashboardHeader />
-        <main className="flex-1 overflow-y-auto p-6 space-y-6">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-            <p className="text-muted-foreground">
-              Welcome back! Here's what's happening with your OSSW projects.
-            </p>
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <SteelWorksHeader />
+      <SteelWorksNavigation activeTab={activeTab} onTabChange={setActiveTab} />
+      
+      <main className="flex-1 p-6">
+        {activeTab === "reminders" && <ReminderPage />}
+        {activeTab === "dashboard" && (
+          <div className="text-center text-muted-foreground py-12">
+            Dashboard content will be implemented here
           </div>
-          <DashboardStats />
-          <DashboardCharts />
-        </main>
-      </div>
+        )}
+        {activeTab !== "reminders" && activeTab !== "dashboard" && (
+          <div className="text-center text-muted-foreground py-12">
+            {activeTab.charAt(0).toUpperCase() + activeTab.slice(1)} page coming soon...
+          </div>
+        )}
+      </main>
+      
+      <SteelWorksFooter />
     </div>
   );
 };
