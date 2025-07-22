@@ -24,11 +24,10 @@ const navItems = [
   { id: 'payments', label: 'Payments', icon: CreditCard },
   { id: 'quotations', label: 'Quotations', icon: FileText },
   { id: 'labourer', label: 'Labourer', icon: Users },
-  { id: 'reminders', label: 'Reminders', icon: Bell },
   { id: 'logout', label: 'Logout', icon: LogOut },
 ]
 
-export function SteelWorksNavigation({ className, activeTab = 'reminders', onTabChange }: NavigationProps) {
+export function SteelWorksNavigation({ className, activeTab = 'dashboard', onTabChange }: NavigationProps) {
   return (
     <nav className={cn("bg-background border-b border-border", className)}>
       <div className="px-6">
